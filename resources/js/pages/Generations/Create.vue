@@ -419,17 +419,7 @@ watch(
             </div>
 
             <div class="grid gap-2">
-                <div class="flex items-center justify-between">
-                    <Label>Reference images (optional)</Label>
-                    <button
-                        v-if="generationForm.reference_images.length < 4"
-                        type="button"
-                        class="text-sm text-primary hover:underline"
-                        @click="addReferenceImage"
-                    >
-                        Add URL
-                    </button>
-                </div>
+                <Label>Reference images (optional)</Label>
                 <div
                     v-for="(url, index) in generationForm.reference_images"
                     :key="index"
@@ -443,12 +433,20 @@ watch(
                         placeholder="https://example.com/reference.png"
                     />
                     <button
-                        v-if="generationForm.reference_images.length > 1"
+                        v-if="url.trim().length > 0"
                         type="button"
                         class="rounded-md border border-input px-3 text-sm hover:bg-accent"
                         @click="removeReferenceImage(index)"
                     >
                         Remove
+                    </button>
+                    <button
+                        v-else-if="generationForm.reference_images.length < 4"
+                        type="button"
+                        class="rounded-md border border-input px-3 text-sm hover:bg-accent"
+                        @click="addReferenceImage"
+                    >
+                        Add URL
                     </button>
                 </div>
                 <p class="text-xs text-muted-foreground">Up to 4 publicly accessible image URLs.</p>

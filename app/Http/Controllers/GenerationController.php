@@ -62,24 +62,14 @@ class GenerationController extends Controller
                 count($validated['reference_images'] ?? []),
             );
 
-            // $reserved = $user->generations()
-            //     ->whereIn('status', ['pending', 'queued', 'processing'])
-            //     ->sum('estimated_max_nanodollars');
-
-            // if ($user->credit_nanodollars - $reserved < $estimate['max_nano']) {
-            //     throw ValidationException::withMessages([
-            //         'credit' => 'Crédit insuffisant pour cette génération.',
-            //     ]);
-            // }
-
             return $user->generations()->create([
                 'uuid' => (string) Str::uuid(),
                 'prompt' => $validated['prompt'],
                 'size' => $validated['size'],
                 'quality' => $validated['quality'],
                 'status' => 'pending',
-                'estimated_min_nanodollars' => $estimate['min_nano'],
-                'estimated_max_nanodollars' => $estimate['max_nano'],
+                'estimation_min' => $estimate['min_nano'],
+                'estimation_max' => $estimate['max_nano'],
             ]);
         });
 
